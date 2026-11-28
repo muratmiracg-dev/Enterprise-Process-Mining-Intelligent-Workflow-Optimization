@@ -152,8 +152,11 @@ def _simulate_replication(
 
         if stage.name == "Invoice Matched":
             rework = rng.random(cases) < scenario.invoice_rework_probability
-            completion += rework * rng.lognormal(mu, sigma, size=cases)
-            manual_hours += rework * rng.lognormal(mu, sigma, size=cases)
+            # One rework pass: the same hours delay the case and are charged as manual effort.
+            # Two independent draws decoupled the cycle-time penalty from the labour cost.
+            rework_hours = rework * rng.lognormal(mu, sigma, size=cases)
+            completion += rework_hours
+            manual_hours += rework_hours
 
     cycle_hours = completion - arrivals
     target_draw = rng.random(cases)

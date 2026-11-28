@@ -34,8 +34,8 @@ cycle time is estimated waiting rather than touch time.
 | Mean conformance fitness | 91.62% |
 | SLA model ROC AUC | 0.822 |
 | Recommended scenario | Combined Optimization |
-| Simulated cycle-time reduction | 19.42% |
-| Simulated SLA uplift | +13.63 pp |
+| Simulated cycle-time reduction | 19.43% |
+| Simulated SLA uplift | +13.51 pp |
 | Estimated annual value | $2.21M |
 | First-year ROI | 8.84x |
 

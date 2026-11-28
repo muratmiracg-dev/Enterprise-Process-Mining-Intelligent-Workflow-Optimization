@@ -10,7 +10,7 @@ Key benchmark findings:
 • 62.08% SLA adherence
 • 21.98% of cases with rework
 • 0.822 temporal-holdout ROC AUC
-• Recommended combined scenario: 19.42% modeled cycle reduction and +13.63 pp SLA
+• Recommended combined scenario: 19.43% modeled cycle reduction and +13.51 pp SLA
 
 I also delivered Power BI/PBIP, PostgreSQL, FastAPI, Docker, BPMN, Prometheus,
 Grafana, CI/security workflows, 58 tests with 96.97% coverage, and bilingual

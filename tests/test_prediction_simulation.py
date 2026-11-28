@@ -206,3 +206,17 @@ def test_demo_risk_scores_match_observed_breach_rate(
         predicted=("risk_score", "mean"), observed=("sla_breached", "mean")
     )
     assert (by_band["predicted"] - by_band["observed"]).abs().max() < 0.05
+
+
+def test_rework_hours_delay_the_case_and_count_as_the_same_manual_effort() -> None:
+    # One uncongested invoice-match stage where every case is reworked: with no queueing,
+    # each case's cycle time is exactly its service plus rework hours, which is also the
+    # manual effort it consumed.
+    scenario = Scenario(
+        name="Rework only",
+        description="Uncongested single stage",
+        stages=(Stage("Invoice Matched", capacity=1_000, mean_service_hours=1.0),),
+        invoice_rework_probability=1.0,
+    )
+    outcome = _simulate_replication(scenario, cases=200, seed=11, arrival_rate_per_hour=1.0)
+    assert outcome["mean_cycle_hours"] == pytest.approx(outcome["manual_hours_per_case"])

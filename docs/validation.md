@@ -28,8 +28,8 @@
 - Conformance fitness: 91.62%
 - Temporal holdout ROC AUC: 0.8220
 - Recommended scenario: Combined Optimization
-- Simulated cycle reduction: 19.42%
-- Simulated SLA uplift: 13.63 percentage points
+- Simulated cycle reduction: 19.43%
+- Simulated SLA uplift: 13.51 percentage points
 
 ## Artifact checks
 

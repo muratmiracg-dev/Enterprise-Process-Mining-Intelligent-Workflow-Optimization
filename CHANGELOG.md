@@ -6,6 +6,12 @@ All notable changes follow a simplified Keep a Changelog structure.
 
 ### Fixed
 
+- The capacity simulator drew invoice rework twice: one draw delayed the case and a second,
+  independent draw was charged as manual hours. A case's cycle-time penalty no longer matched
+  the labour it consumed. Both now use a single rework draw. Scenario results move slightly
+  (combined scenario: SLA uplift +13.51 pp, was +13.63 pp; cycle reduction 19.43%, was 19.42%); annual value and ROI are unchanged
+  at the reported precision. The PDF, deck and Power BI snapshot still show the earlier
+  simulation figures until they are rebuilt.
 - SLA risk scores came straight from a class-weighted logistic regression, which fits as if
   breaches were as common as non-breaches. They averaged 0.451 against a 0.369 holdout breach
   rate, and cases in the "High" band (0.60-0.80) breached only 56% of the time, yet the bands

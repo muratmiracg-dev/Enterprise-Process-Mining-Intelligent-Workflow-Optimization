@@ -6,7 +6,7 @@
 - Veri sızıntısını önleyen zaman kesiti ve zamansal holdout ile açıklanabilir SLA
   ihlal modeli geliştirdim (ROC AUC: 0,822).
 - Dört kapasite senaryosunu modelledim; birleşik müdahale açık sentetik
-  varsayımlar altında %19,42 çevrim süresi azalması ve +13,63 puan SLA artışı
+  varsayımlar altında %19,43 çevrim süresi azalması ve +13,51 puan SLA artışı
   üretti.
 - 58 test, %96,97 kapsam, CI/güvenlik, gözlemlenebilirlik ve iki dilli yönetici
   karar çıktıları teslim ettim.
