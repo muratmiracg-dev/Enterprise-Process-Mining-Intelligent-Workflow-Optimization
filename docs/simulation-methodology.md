@@ -36,10 +36,10 @@ Invalid scenario definitions fail closed before random sampling begins.
 
 | Scenario | Mean cycle | SLA | Annual value | ROI |
 |---|---:|---:|---:|---:|
-| Baseline | 206.60 h | 64.00% | $0 | 0.00x |
-| Approval Automation | 200.12 h | 66.33% | $539,528 | 4.68x |
-| AP Capacity | 203.04 h | 65.22% | $185,272 | 0.24x |
-| Combined Optimization | 166.48 h | 77.64% | $2,213,037 | 8.84x |
+| Baseline | 206.62 h | 64.01% | $0 | 0.00x |
+| Approval Automation | 200.12 h | 66.28% | $539,717 | 4.68x |
+| AP Capacity | 203.03 h | 65.22% | $186,171 | 0.24x |
+| Combined Optimization | 166.48 h | 77.52% | $2,213,156 | 8.84x |
 
 The simulator's baseline is calibrated to process-level distributions, so its
 SLA rate need not exactly equal the historical 62.08%.

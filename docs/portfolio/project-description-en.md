@@ -7,8 +7,8 @@ discovered process variants, measured conformance, identified bottlenecks and
 rework, and developed an explainable temporal-holdout SLA risk model.
 
 Translated findings into capacity decisions through replicated queue-network
-simulation. The recommended combined intervention modeled a 19.42% cycle-time
-reduction, 13.63 percentage-point SLA uplift, $2.21M annual value, and 8.84x
+simulation. The recommended combined intervention modeled a 19.43% cycle-time
+reduction, 13.51 percentage-point SLA uplift, $2.21M annual value, and 8.84x
 first-year ROI under explicit synthetic assumptions.
 
 Delivered a read-only API, governed PostgreSQL model, Power BI developer kit,

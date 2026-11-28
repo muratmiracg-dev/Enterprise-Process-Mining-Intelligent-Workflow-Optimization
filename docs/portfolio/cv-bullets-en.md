@@ -6,7 +6,7 @@
 - Developed an explainable SLA-breach classifier with temporal holdout
   validation (ROC AUC 0.822) and leakage-controlled feature timing.
 - Modeled four capacity scenarios; the recommended combined intervention
-  estimated 19.42% cycle reduction and +13.63 pp SLA uplift under explicit
+  estimated 19.43% cycle reduction and +13.51 pp SLA uplift under explicit
   synthetic assumptions.
 - Delivered 58 automated tests with 96.97% coverage, CI/security controls,
   observability, and bilingual executive decision artifacts.

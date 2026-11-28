@@ -206,14 +206,14 @@ def check_analysis() -> str:
         simulation["recommended_scenario"] == "Combined Optimization",
         "Recommended scenario drifted",
     )
-    close(float(simulation["recommended_cycle_reduction_pct"]), 0.1942)
-    close(float(simulation["recommended_sla_uplift_pp"]), 13.63)
+    close(float(simulation["recommended_cycle_reduction_pct"]), 0.1943)
+    close(float(simulation["recommended_sla_uplift_pp"]), 13.51)
     close(
         float(simulation["estimated_annual_value_usd"]),
-        2_213_037.02,
+        2_213_155.82,
         tolerance=0.01,
     )
-    close(float(simulation["first_year_roi"]), 8.8357)
+    close(float(simulation["first_year_roi"]), 8.8362)
     return "KPI, temporal model and simulation evidence reconciled"
 
 

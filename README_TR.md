@@ -24,8 +24,8 @@ göstermektedir.
 | Ortalama conformance fitness | %91,62 |
 | SLA modeli ROC AUC | 0,822 |
 | Önerilen senaryo | Birleşik Optimizasyon |
-| Simüle edilen çevrim süresi azalması | %19,42 |
-| Simüle edilen SLA artışı | +13,63 yüzde puan |
+| Simüle edilen çevrim süresi azalması | %19,43 |
+| Simüle edilen SLA artışı | +13,51 yüzde puan |
 | Tahmini yıllık değer | 2,21 milyon USD |
 | İlk yıl yatırım getirisi | 8,84x |
 

@@ -8,8 +8,8 @@ Purchase Order oluşturma anındaki bilgilerle SLA ihlal riskini tahmin eden,
 zamansal holdout ile doğrulanmış açıklanabilir bir model geliştirdim.
 
 Tekrarlı kuyruk ağı simülasyonu ile bulguları kapasite kararlarına dönüştürdüm.
-Açık sentetik varsayımlar altında önerilen birleşik müdahale; %19,42 çevrim
-süresi azalması, +13,63 yüzde puan SLA artışı, 2,21 milyon USD yıllık değer ve
+Açık sentetik varsayımlar altında önerilen birleşik müdahale; %19,43 çevrim
+süresi azalması, +13,51 yüzde puan SLA artışı, 2,21 milyon USD yıllık değer ve
 8,84x ilk yıl yatırım getirisi üretti.
 
 Salt okunur API, yönetişimli PostgreSQL modeli, Power BI geliştirme paketi,
