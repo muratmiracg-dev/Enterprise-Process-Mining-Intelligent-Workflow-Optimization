@@ -342,6 +342,21 @@ def build() -> None:
     variants = pd.read_csv(ROOT / "reports/tables/variants.csv")
     deviations = pd.read_csv(ROOT / "reports/tables/deviations.csv")
     scenarios = pd.DataFrame(report["capacity_simulation"]["scenarios"])
+    # Headline figures come from the pipeline output. They were typed in by hand and kept
+    # the pre-#23 simulation values (e.g. +13.63 pp) after the results changed.
+    head = scenarios.iloc[-1]
+    base = scenarios.iloc[0]
+    tr = lambda text: text.replace(",", "§").replace(".", ",").replace("§", ".")  # noqa: E731
+    fig = {
+        "cycle_pct": f"{head.cycle_time_reduction_pct * 100:.2f}",
+        "hours_saved": f"{base.mean_cycle_hours - head.mean_cycle_hours:.2f}",
+        "uplift": f"{head.sla_adherence_uplift_pp:.2f}",
+        "sla": f"{head.sla_adherence * 100:.2f}",
+        "manual": f"{base.manual_hours_per_case - head.manual_hours_per_case:.2f}",
+        "value_m": f"{head.estimated_annual_value_usd / 1e6:.2f}",
+        "roi": f"{head.first_year_roi:.2f}",
+    }
+    fig_tr = {key: tr(value) for key, value in fig.items()}
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     c = canvas.Canvas(str(OUTPUT), pagesize=A4, pageCompression=1)
     c.setTitle("Enterprise Process Mining Executive Report — EN/TR")
@@ -470,7 +485,7 @@ def build() -> None:
         y,
         92 * mm,
         "Management decision",
-        "Run a controlled combined pilot. The simulation estimates 19.42% mean-cycle reduction, +13.63 percentage-point SLA uplift, $2.21M annual value and 8.84x first-year ROI under documented synthetic assumptions.",
+        f"Run a controlled combined pilot. The simulation estimates {fig['cycle_pct']}% mean-cycle reduction, +{fig['uplift']} percentage-point SLA uplift, ${fig['value_m']}M annual value and {fig['roi']}x first-year ROI under documented synthetic assumptions.",
         fill=TEAL_LIGHT,
         accent=TEAL,
         height=51 * mm,
@@ -532,7 +547,7 @@ def build() -> None:
         y,
         92 * mm,
         "Yönetim kararı",
-        "Kontrollü birleşik pilot uygulanmalıdır. Belgelenmiş sentetik varsayımlar altında simülasyon; %19,42 ortalama çevrim süresi azalması, +13,63 puan SLA artışı, 2,21 milyon USD yıllık değer ve 8,84x ilk yıl ROI öngörmektedir.",
+        f"Kontrollü birleşik pilot uygulanmalıdır. Belgelenmiş sentetik varsayımlar altında simülasyon; %{fig_tr['cycle_pct']} ortalama çevrim süresi azalması, +{fig_tr['uplift']} puan SLA artışı, {fig_tr['value_m']} milyon USD yıllık değer ve {fig_tr['roi']}x ilk yıl ROI öngörmektedir.",
         fill=TEAL_LIGHT,
         accent=TEAL,
         height=51 * mm,
@@ -1320,10 +1335,10 @@ def build() -> None:
     baseline = scenarios.iloc[0]
     for index, args in enumerate(
         [
-            ("Cycle reduction", "19.42%", "40.12 h saved", BLUE),
-            ("SLA uplift", "+13.63 pp", "77.64% modeled", TEAL),
-            ("Annual value", "$2.21M", "synthetic", PURPLE),
-            ("First-year ROI", "8.84x", "$225k investment", AMBER),
+            ("Cycle reduction", f"{fig['cycle_pct']}%", f"{fig['hours_saved']} h saved", BLUE),
+            ("SLA uplift", f"+{fig['uplift']} pp", f"{fig['sla']}% modeled", TEAL),
+            ("Annual value", f"${fig['value_m']}M", "synthetic", PURPLE),
+            ("First-year ROI", f"{fig['roi']}x", "$225k investment", AMBER),
         ]
     ):
         metric_card(c, MARGIN + index * (card_w + 3 * mm), y - 31 * mm, card_w, 27 * mm, *args)
@@ -1336,9 +1351,9 @@ def build() -> None:
     c.drawString(MARGIN, y, "Modeled annual value bridge")
     value_table = [
         ["Value component", "Formula", "Modeled value"],
-        ["Delay-hour reduction", "40.12 h × $5.50 × 8,000", f"${cycle_value:,.0f}"],
-        ["Manual-hour reduction", "1.39 h × $32 × 8,000", f"${manual_value:,.0f}"],
-        ["Avoided breach value", "13.63% × $85 × 8,000", f"${breach_value:,.0f}"],
+        ["Delay-hour reduction", f"{fig['hours_saved']} h × $5.50 × 8,000", f"${cycle_value:,.0f}"],
+        ["Manual-hour reduction", f"{fig['manual']} h × $32 × 8,000", f"${manual_value:,.0f}"],
+        ["Avoided breach value", f"{fig['uplift']}% × $85 × 8,000", f"${breach_value:,.0f}"],
         ["Total", "Reconciled to pipeline", f"${combined.estimated_annual_value_usd:,.0f}"],
     ]
     draw_table(c, value_table, MARGIN, y - 8 * mm, [60 * mm, 72 * mm, 48 * mm], font_size=7.6)
@@ -1388,10 +1403,10 @@ def build() -> None:
     )
     for index, args in enumerate(
         [
-            ("Çevrim azalması", "%19,42", "40,12 saat", BLUE),
-            ("SLA artışı", "+13,63 puan", "%77,64 model", TEAL),
-            ("Yıllık değer", "2,21M $", "sentetik", PURPLE),
-            ("İlk yıl ROI", "8,84x", "225 bin $ yatırım", AMBER),
+            ("Çevrim azalması", f"%{fig_tr['cycle_pct']}", f"{fig_tr['hours_saved']} saat", BLUE),
+            ("SLA artışı", f"+{fig_tr['uplift']} puan", f"%{fig_tr['sla']} model", TEAL),
+            ("Yıllık değer", f"{fig_tr['value_m']}M $", "sentetik", PURPLE),
+            ("İlk yıl ROI", f"{fig_tr['roi']}x", "225 bin $ yatırım", AMBER),
         ]
     ):
         metric_card(c, MARGIN + index * (card_w + 3 * mm), y - 31 * mm, card_w, 27 * mm, *args)
@@ -1401,9 +1416,13 @@ def build() -> None:
     c.drawString(MARGIN, y, "Modellenmiş yıllık değer köprüsü")
     value_table_tr = [
         ["Değer bileşeni", "Formül", "Modellenmiş değer"],
-        ["Bekleme saati azalması", "40,12 s × $5,50 × 8.000", f"${cycle_value:,.0f}"],
-        ["Manuel saat azalması", "1,39 s × $32 × 8.000", f"${manual_value:,.0f}"],
-        ["Önlenen ihlal değeri", "%13,63 × $85 × 8.000", f"${breach_value:,.0f}"],
+        [
+            "Bekleme saati azalması",
+            f"{fig_tr['hours_saved']} s × $5,50 × 8.000",
+            f"${cycle_value:,.0f}",
+        ],
+        ["Manuel saat azalması", f"{fig_tr['manual']} s × $32 × 8.000", f"${manual_value:,.0f}"],
+        ["Önlenen ihlal değeri", f"%{fig_tr['uplift']} × $85 × 8.000", f"${breach_value:,.0f}"],
         ["Toplam", "Pipeline ile mutabık", f"${combined.estimated_annual_value_usd:,.0f}"],
     ]
     draw_table(c, value_table_tr, MARGIN, y - 8 * mm, [60 * mm, 72 * mm, 48 * mm], font_size=7.6)
